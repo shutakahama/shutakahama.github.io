@@ -6,13 +6,13 @@ if (context && CSS.supports('height', '100dvh')) {
   const stage = document.querySelector('.walk-stage');
   const panels = Array.from(document.querySelectorAll('.walk-panel'));
   const navigation = document.querySelector('.walk-nav');
+  const languageLinks = document.querySelectorAll('.language-nav a');
   const rail = document.querySelector('.walk-rail');
   const stopList = document.querySelector('.walk-stops');
   const status = document.querySelector('.walk-status');
-  const dates = panels.map((panel, index) => {
-    const year = panel.dataset.year;
-    return index === 0 ? '起点' : (panel.dataset.date || `${year}年`);
-  });
+  const yearSuffix = document.documentElement.lang === 'ja' ? '年' : '';
+  const dates = panels.map(panel => panel.dataset.date || `${panel.dataset.year}${yearSuffix}`);
+  const shortDates = panels.map((panel, index) => panel.dataset.year || dates[index]);
   const stops = panels.map((panel, index) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
@@ -20,10 +20,10 @@ if (context && CSS.supports('height', '100dvh')) {
     const dot = document.createElement('span');
     const year = panel.dataset.year;
     link.href = `#${panel.id}`;
-    link.setAttribute('aria-label', index === 0 ? '軌跡のはじまり' : `${dates[index]} ${panel.querySelector('h2').textContent}`);
+    link.setAttribute('aria-label', index === 0 ? dates[index] : `${dates[index]} ${panel.querySelector('h2').textContent}`);
     link.className = !year || year !== panels[index - 1]?.dataset.year ? 'stop-year' : 'stop-minor';
     label.className = 'stop-label';
-    label.textContent = year || '起点';
+    label.textContent = shortDates[index];
     dot.className = 'stop-dot';
     dot.setAttribute('aria-hidden', 'true');
     link.append(label, dot);
@@ -160,11 +160,12 @@ if (context && CSS.supports('height', '100dvh')) {
     }
     if (activeStop !== -1) {
       stops[activeStop].removeAttribute('aria-current');
-      stops[activeStop].firstElementChild.textContent = panels[activeStop].dataset.year || '起点';
+      stops[activeStop].firstElementChild.textContent = shortDates[activeStop];
     }
     stops[index].setAttribute('aria-current', 'step');
     stops[index].firstElementChild.textContent = dates[index];
     activeStop = index;
+    for (const link of languageLinks) link.hash = index === 0 ? '' : panels[index].id;
     centerActiveStop();
     if (moveFocus) panels[index].focus({ preventScroll: true });
     status.textContent = index === 0 ? '' : stops[index].getAttribute('aria-label');

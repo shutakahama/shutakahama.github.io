@@ -6,22 +6,33 @@
   <meta name="description" content="高濱修輔のこれまでの軌跡。道を進みながら、2015年から現在までを辿る。">
   <meta name="theme-color" content="#f7f7f3">
   <title>これまでの軌跡 | 高濱 修輔</title>
-  <link rel="stylesheet" href="./style.css?v=walk">
-  <link rel="stylesheet" href="./journey.css?v=milestones">
+  <link rel="alternate" hreflang="ja" href="./journey.html">
+  <link rel="alternate" hreflang="en" href="./en/journey.html">
+  <link rel="stylesheet" href="./style.css?v=bilingual">
+  <link rel="stylesheet" href="./journey.css?v=bilingual">
   <script src="./road-objects.js" defer></script>
-  <script src="./journey.js?v=milestones" defer></script>
+  <script src="./journey.js?v=bilingual" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#chapters">本文へスキップ</a>
-  <main class="walk">
+  <div class="walk">
     <div class="walk-stage">
       <canvas class="road" aria-hidden="true" hidden></canvas>
-      <header class="walk-header">
-        <a class="home-link" href="./">ホーム</a>
-        <a class="walk-name" href="./" lang="en">Shusuke Takahama</a>
+      <header class="site-header">
+        <div class="site-header-inner">
+          <nav class="site-nav" aria-label="メインナビゲーション">
+            <a href="./">ホーム</a>
+            <a href="./journey.html" aria-current="page">軌跡</a>
+          </nav>
+          <nav class="language-nav" aria-label="言語">
+            <a href="./journey.html" hreflang="ja" lang="ja" aria-label="日本語" aria-current="true">JP</a>
+            <span aria-hidden="true">/</span>
+            <a href="./en/journey.html" hreflang="en" lang="en" aria-label="English">EN</a>
+          </nav>
+        </div>
       </header>
-      <div class="walk-content" id="chapters" tabindex="-1">
-        <section class="walk-panel walk-intro" id="start" tabindex="-1" aria-labelledby="walk-title">
+      <main class="walk-content" id="chapters" tabindex="-1">
+        <section class="walk-panel walk-intro" id="start" data-date="起点" tabindex="-1" aria-labelledby="walk-title">
           <p class="chapter-years">2015 — 現在</p>
           <h1 id="walk-title">これまでの<br>軌跡</h1>
           <a class="start-link" href="#color-maker">歩き始める</a>
@@ -98,13 +109,13 @@
             <li><a href="./">ホームへ戻る</a></li>
           </ul>
         </article>
-      </div>
+      </main>
       <nav class="walk-nav" aria-label="軌跡を年から辿る" hidden>
         <p class="walk-guide"><span class="wheel-guide">スクロールで進む</span><span class="touch-guide">スワイプで進む</span></p>
         <p class="walk-status" aria-live="polite" aria-atomic="true"></p>
         <div class="walk-rail"><ol class="walk-stops"></ol></div>
       </nav>
     </div>
-  </main>
+  </div>
 </body>
 </html>
