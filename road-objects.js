@@ -57,6 +57,11 @@ const roadObjects = (() => {
     rings(mesh, [[y, x, z, xRadius, zRadius], [y + height, x, z, xRadius, zRadius]], 4, color, Math.PI / 4);
   }
 
+  function panel(mesh, [a, b, c, d], color) {
+    triangle(mesh, [a, b, c], color, true);
+    triangle(mesh, [a, c, d], color, true);
+  }
+
   const paint = [];
   block(paint, 0, 0, 0, 1.35, 0.15, 0.93, navy);
   block(paint, -0.46, 0.15, 0.17, 0.1, 0.73, 0.12, slate);
@@ -78,6 +83,16 @@ const roadObjects = (() => {
   rings(microscope, [[0.65, -0.24, -0.04, 0.087, 0.1], [0.86, -0.19, -0.035, 0.145, 0.14], [1.22, -0.007, -0.035, 0.17, 0.16], [1.35, 0.06, -0.035, 0.12, 0.12]], 7, slate);
   rings(microscope, [[1.33, 0.06, -0.035, 0.12, 0.12], [1.51, 0.14, -0.035, 0.12, 0.12], [1.55, 0.16, -0.035, 0.143, 0.145]], 7, navy);
 
+  const sushi = [];
+  block(sushi, 0, 0, 0, 1.46, 0.13, 0.88, slate);
+  const toppings = [orange, [195, 80, 119]];
+  for (const [index, color] of toppings.entries()) {
+    const x = (index - 0.5) * 0.69;
+    rings(sushi, [[0.13, x, 0, 0.26, 0.27], [0.31, x, 0, 0.3, 0.3], [0.48, x, 0, 0.23, 0.26]], 6, cream);
+    rings(sushi, [[0.43, x, 0, 0.33, 0.27], [0.59, x, 0.06, 0.3, 0.27], [0.65, x, 0.07, 0.25, 0.22]], 6, color);
+    panel(sushi, [[x - 0.22, 0.632, -0.037], [x - 0.09, 0.649, -0.09], [x + 0.23, 0.641, 0.103], [x + 0.16, 0.647, 0.147]], cream);
+  }
+
   const trophy = [];
   rings(trophy, [[0, 0, 0, 0.46, 0.33], [0.16, 0, 0, 0.46, 0.33], [0.24, 0, 0, 0.35, 0.27]], 7, navy);
   rings(trophy, [[0.23, 0, 0, 0.26, 0.23], [0.32, 0, 0, 0.17, 0.15], [0.66, 0, 0, 0.13, 0.12]], 7, gold);
@@ -92,6 +107,42 @@ const roadObjects = (() => {
   }
   rings(trophy, [[1.28, 0, 0, 0.535, 0.365], [1.33, 0, 0, 0.535, 0.365]], 8, gold, 0, false);
 
+  const magnifier = [];
+  rings(magnifier, [[0, 0, 0, 0.53, 0.32], [0.13, 0, 0, 0.49, 0.29]], 7, slate);
+  rings(magnifier, [[0.12, -0.35, 0.095, 0.1, 0.093], [0.58, -0.085, 0, 0.08, 0.08]], 6, navy);
+  const glassPoint = (side, radius, depth) => {
+    const angle = side * Math.PI * 2 / 10;
+    return [0.16 + radius * Math.cos(angle), 0.92 + radius * Math.sin(angle), depth];
+  };
+  for (let side = 0; side < 10; side++) {
+    const next = side + 1;
+    const outer = glassPoint(side, 0.45, -0.15);
+    const outerNext = glassPoint(next, 0.45, -0.15);
+    const inner = glassPoint(side, 0.34, -0.15);
+    const innerNext = glassPoint(next, 0.34, -0.15);
+    panel(magnifier, [outer, outerNext, glassPoint(next, 0.45, 0.02), glassPoint(side, 0.45, 0.02)], gold);
+    panel(magnifier, [outer, outerNext, innerNext, inner], gold);
+    triangle(magnifier, [[0.16, 0.92, -0.09], glassPoint(side, 0.34, -0.09), glassPoint(next, 0.34, -0.09)], [156, 213, 224], true);
+  }
+  panel(magnifier, [[-0.04, 1.04, -0.16], [0.02, 1.17, -0.16], [0.25, 1.17, -0.16], [0.19, 1.13, -0.16]], [222, 244, 249]);
+
+  const chat = [];
+  rings(chat, [[0, 0, 0, 0.56, 0.37], [0.14, 0, 0, 0.53, 0.34]], 7, slate);
+  block(chat, 0.13, 0.28, 0.14, 0.12, 0.32, 0.12, navy);
+  block(chat, 0.24, 0.25, 0.16, 0.83, 0.47, 0.2, [92, 167, 191]);
+  triangle(chat, [[0.44, 0.32, 0.05], [0.61, 0.32, 0.05], [0.61, 0.17, 0.05]], [92, 167, 191], true);
+  block(chat, -0.28, 0.52, -0.11, 0.81, 0.52, 0.23, [77, 163, 126]);
+  triangle(chat, [[-0.59, 0.59, -0.24], [-0.38, 0.59, -0.24], [-0.59, 0.38, -0.24]], [77, 163, 126], true);
+  for (const x of [-0.49, -0.29, -0.09]) block(chat, x, 0.738, -0.245, 0.093, 0.085, 0.022, pale);
+
+  const lectern = [];
+  rings(lectern, [[0, 0, 0, 0.62, 0.43], [0.14, 0, 0, 0.59, 0.41]], 7, navy);
+  rings(lectern, [[0.14, 0, 0.05, 0.34, 0.28], [0.9, 0, 0.03, 0.36, 0.3]], 4, slate, Math.PI / 4);
+  block(lectern, 0, 0.85, 0.015, 0.88, 0.16, 0.63, [111, 95, 165]);
+  block(lectern, -0.025, 1.015, -0.015, 0.47, 0.023, 0.31, pale);
+  rings(lectern, [[1.01, -0.24, 0.19, 0.026, 0.028], [1.25, -0.23, 0.12, 0.025, 0.025], [1.34, -0.19, 0.025, 0.055, 0.048]], 5, navy);
+  block(lectern, 0, 0.53, -0.18, 0.39, 0.17, 0.05, [170, 155, 214]);
+
   const steel = [];
   const scraps = [
     [-0.41, 0, -0.22, 0.42, 0.29, 0.26, 1.1, [107, 119, 137]],
@@ -103,6 +154,22 @@ const roadObjects = (() => {
   ];
   for (const [x, y, z, radiusX, radiusZ, rise, turn, color] of scraps) {
     rings(steel, [[y, x, z, radiusX, radiusZ], [y + rise * 0.46, x + 0.08, z - 0.06, radiusX * 0.87, radiusZ * 0.76], [y + rise, x - 0.12, z + 0.08, radiusX * 0.55, radiusZ * 0.65]], 4, color, turn);
+  }
+
+  const book = [];
+  rings(book, [[0, 0, 0, 0.59, 0.35], [0.14, 0, 0, 0.56, 0.31]], 7, navy);
+  block(book, 0, 0.14, 0.1, 0.15, 0.25, 0.13, slate);
+  for (const side of [-1, 1]) {
+    const cover = [[0, 0.33, 0.14], [side * 0.67, 0.24, -0.14], [side * 0.67, 1.1, -0.14], [0, 1.25, 0.14]];
+    const page = [[side * 0.025, 0.395, 0.115], [side * 0.59, 0.31, -0.165], [side * 0.59, 1.05, -0.165], [side * 0.025, 1.18, 0.115]];
+    for (let edge = 0; edge < cover.length; edge++) {
+      const next = (edge + 1) % cover.length;
+      panel(book, [cover[edge], cover[next], page[next], page[edge]], [112, 86, 163]);
+    }
+    panel(book, page, cream);
+    for (const y of [0.56, 0.69, 0.82, 0.95]) {
+      panel(book, [[side * 0.1, y, 0.065], [side * 0.49, y - 0.075, -0.128], [side * 0.49, y - 0.051, -0.128], [side * 0.1, y + 0.024, 0.065]], slate);
+    }
   }
 
   const fish = [];
@@ -137,5 +204,5 @@ const roadObjects = (() => {
   rings(marker, [[0, 0, 0, 0.29, 0.26], [0.23, 0, 0, 0.32, 0.3], [0.97, 0, 0, 0.22, 0.2]], 5, [142, 126, 181]);
   rings(marker, [[0.97, 0, 0, 0.22, 0.2], [1.22, 0, 0, 0.13, 0.13]], 5, pale);
 
-  return new Map(Object.entries({ paint, microscope, trophy, steel, fish, marker }));
+  return new Map(Object.entries({ paint, microscope, sushi, trophy, magnifier, chat, lectern, steel, book, fish, marker }));
 })();
