@@ -7,8 +7,9 @@
   <meta name="theme-color" content="#f7f7f3">
   <title>これまでの軌跡 | 高濱 修輔</title>
   <link rel="stylesheet" href="./style.css?v=walk">
-  <link rel="stylesheet" href="./journey.css">
-  <script src="./journey.js?v=walk" defer></script>
+  <link rel="stylesheet" href="./journey.css?v=milestones">
+  <script src="./road-objects.js" defer></script>
+  <script src="./journey.js?v=milestones" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#chapters">本文へスキップ</a>
@@ -26,9 +27,9 @@
           <a class="start-link" href="#color-maker">歩き始める</a>
         </section>
 
-        <article class="walk-panel chapter" id="color-maker" tabindex="-1" aria-labelledby="color-title">
+        <article class="walk-panel chapter" id="color-maker" data-year="2015" data-date="2015–19" data-object="paint" tabindex="-1" aria-labelledby="color-title">
           <p class="chapter-meta"><span class="chapter-years">2015—2019</span> 東京大学 工学部</p>
-          <h2 id="color-title">見つけた色を、絵の具でつくる</h2>
+          <h2 id="color-title">色を再現する装置「Color Maker」を制作</h2>
           <p>工学部で機械と情報を学び、身の回りの色をセンサーで読み取って絵の具で再現する装置「Color Maker」をつくりました。大学時代はオーボエとアカペラにも取り組みました。</p>
           <figure class="chapter-photo chapter-photo-single">
             <img src="./assets/color-maker.webp" width="1440" height="931" alt="色を再現する装置 Color Maker の実機" loading="lazy" decoding="async">
@@ -36,9 +37,9 @@
           </figure>
         </article>
 
-        <article class="walk-panel chapter" id="research" tabindex="-1" aria-labelledby="research-title">
+        <article class="walk-panel chapter" id="research" data-year="2019" data-date="2019–23" data-object="microscope" tabindex="-1" aria-labelledby="research-title">
           <p class="chapter-meta"><span class="chapter-years">2019—2023</span> 東京大学・原田研究室</p>
-          <h2 id="research-title">病理画像に、異常の手がかりを探す</h2>
+          <h2 id="research-title">病理画像の研究を ICCV と ISBI で発表</h2>
           <p>深層学習で病理画像を解析する研究に取り組みました。卒業研究は ICCV 2019 で、少ないラベルで画像内の領域を分類する修士研究「DAMIL」は ISBI 2023 で発表しました。</p>
           <div class="chapter-photos">
             <figure class="chapter-photo">
@@ -61,10 +62,10 @@
           </details>
         </article>
 
-        <article class="walk-panel chapter" id="recommendation" tabindex="-1" aria-labelledby="recommendation-title">
-          <p class="chapter-meta"><span class="chapter-years">2021—2026</span> LINE・LINEヤフー</p>
-          <h2 id="recommendation-title">日常のサービスに、推薦を組み込む</h2>
-          <p>LINE のスタンプや公式アカウントなどで、推薦や画像認識を使った改善に携わりました。2021年の Hack Day では、チームで制作した「ネオネンガ」が最優秀賞を受賞しました。</p>
+        <article class="walk-panel chapter" id="recommendation" data-year="2021" data-date="2021年3月" data-object="trophy" tabindex="-1" aria-labelledby="recommendation-title">
+          <p class="chapter-meta"><span class="chapter-years">2021年3月</span> Yahoo! JAPAN Hack Day</p>
+          <h2 id="recommendation-title">Yahoo Hack Day で「ネオネンガ」が最優秀賞を受賞</h2>
+          <p>年賀状の体験を作り直す「ネオネンガ」をチームで制作し、最優秀賞を含む4賞を受賞しました。同年に LINE に入社し、スタンプや公式アカウントなどの推薦・画像認識にも携わりました。</p>
           <figure class="chapter-photo chapter-photo-single hack-photo">
             <img src="./assets/neo-nenga.webp" width="1000" height="532" alt="ネオネンガの作品タイトル画面" loading="lazy" decoding="async">
             <figcaption><a href="https://techblog.yahoo.co.jp/entry/2021041230132651/">Hack Day 開催レポート</a></figcaption>
@@ -75,9 +76,9 @@
           </ul>
         </article>
 
-        <article class="walk-panel chapter" id="eversteel" tabindex="-1" aria-labelledby="eversteel-title">
+        <article class="walk-panel chapter" id="eversteel" data-year="2023" data-date="2023年10月" data-object="steel" tabindex="-1" aria-labelledby="eversteel-title">
           <p class="chapter-meta"><span class="chapter-years">2023—</span> EVERSTEEL（業務委託）</p>
-          <h2 id="eversteel-title">鉄スクラップの画像から、異物を見つける</h2>
+          <h2 id="eversteel-title">EVERSTEEL で鉄スクラップの異物検出モデルを開発</h2>
           <p>鉄スクラップに混じった異物を検出するモデルの開発に携わりました。Metaflow と AWS Batch を使い、学習と実験を管理してモデルを継続的に改善できる仕組みを整えました。</p>
           <ul class="chapter-links">
             <li><a href="https://zenn.dev/eversteel_tech/articles/00c6047314470a">学習・実験管理の技術記事</a></li>
@@ -88,9 +89,9 @@
           </details>
         </article>
 
-        <article class="walk-panel chapter" id="sakana" tabindex="-1" aria-labelledby="sakana-title">
+        <article class="walk-panel chapter" id="sakana" data-year="2026" data-date="2026年3月" data-object="fish" tabindex="-1" aria-labelledby="sakana-title">
           <p class="chapter-meta"><span class="chapter-years">2026—</span> Sakana AI</p>
-          <h2 id="sakana-title">AIエージェントの応用研究へ</h2>
+          <h2 id="sakana-title">Sakana AI で応用研究を開始</h2>
           <p>2026年3月に Sakana AI に加わり、応用研究に取り組んでいます。現在の関心領域の一つは AIエージェントです。</p>
           <ul class="chapter-links">
             <li><a href="https://www.linkedin.com/in/shusuke-takahama-1244a6176/">LinkedIn</a></li>
@@ -98,17 +99,10 @@
           </ul>
         </article>
       </div>
-      <nav class="walk-nav" aria-label="軌跡を年から辿る">
-        <p class="walk-guide" hidden><span class="wheel-guide">スクロールで進む</span><span class="touch-guide">上にスワイプして進む</span></p>
+      <nav class="walk-nav" aria-label="軌跡を年から辿る" hidden>
+        <p class="walk-guide"><span class="wheel-guide">スクロールで進む</span><span class="touch-guide">スワイプで進む</span></p>
         <p class="walk-status" aria-live="polite" aria-atomic="true"></p>
-        <ol class="walk-stops">
-          <li><a href="#start" aria-label="軌跡のはじまり">起点</a></li>
-          <li><a href="#color-maker" aria-label="2015年 ものづくり">2015</a></li>
-          <li><a href="#research" aria-label="2019年 病理画像">2019</a></li>
-          <li><a href="#recommendation" aria-label="2021年 推薦システム">2021</a></li>
-          <li><a href="#eversteel" aria-label="2023年 鉄スクラップ">2023</a></li>
-          <li><a href="#sakana" aria-label="2026年 AIエージェント">2026</a></li>
-        </ol>
+        <div class="walk-rail"><ol class="walk-stops"></ol></div>
       </nav>
     </div>
   </main>

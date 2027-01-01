@@ -4,13 +4,38 @@ const context = road.getContext('2d');
 if (context && CSS.supports('height', '100dvh')) {
   const walk = document.querySelector('.walk');
   const stage = document.querySelector('.walk-stage');
-  const stops = Array.from(document.querySelectorAll('.walk-stops a'));
-  const panels = stops.map(stop => document.getElementById(stop.hash.slice(1)));
-  const guide = document.querySelector('.walk-guide');
+  const panels = Array.from(document.querySelectorAll('.walk-panel'));
+  const navigation = document.querySelector('.walk-nav');
+  const rail = document.querySelector('.walk-rail');
+  const stopList = document.querySelector('.walk-stops');
   const status = document.querySelector('.walk-status');
+  const dates = panels.map((panel, index) => {
+    const year = panel.dataset.year;
+    return index === 0 ? '起点' : (panel.dataset.date || `${year}年`);
+  });
+  const stops = panels.map((panel, index) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    const label = document.createElement('span');
+    const dot = document.createElement('span');
+    const year = panel.dataset.year;
+    link.href = `#${panel.id}`;
+    link.setAttribute('aria-label', index === 0 ? '軌跡のはじまり' : `${dates[index]} ${panel.querySelector('h2').textContent}`);
+    link.className = !year || year !== panels[index - 1]?.dataset.year ? 'stop-year' : 'stop-minor';
+    label.className = 'stop-label';
+    label.textContent = year || '起点';
+    dot.className = 'stop-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    link.append(label, dot);
+    item.append(link);
+    stopList.append(item);
+    return link;
+  });
+  const landmarks = panels.slice(1).map(panel => roadObjects.get(panel.dataset.object) ?? roadObjects.get('marker'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const lastStop = stops.length - 1;
   const legLength = 8.8;
+  const viewingDistance = 6.3;
   let activeStop = -1;
   let scrollDistance = 0;
   let width = 0;
@@ -31,10 +56,10 @@ if (context && CSS.supports('height', '100dvh')) {
   function drawRoad(travel) {
     const camera = travel * legLength;
     const center = centerOfRoad(camera);
-    const view = clamp((centerOfRoad(camera + 3) - center) / 4, -0.22, 0.22);
+    const view = clamp((centerOfRoad(camera + viewingDistance) - center) / viewingDistance * 0.82, -0.85, 0.85);
     const narrow = width < 704;
     const focal = Math.min(height, width * 1.45) * 0.95;
-    const originX = width * (narrow ? 0.56 : 0.65);
+    const originX = width * (narrow ? 0.54 : 0.63);
     const cameraHeight = 1.75;
     const halfRoad = Math.min(1.12, (width / height) * 1.12);
     const near = (focal * cameraHeight) / (height - horizon + 4);
@@ -43,7 +68,7 @@ if (context && CSS.supports('height', '100dvh')) {
 
     for (let sample = 0; sample <= 100; sample++) {
       const depth = near * (far / near) ** (sample / 100);
-      const offset = centerOfRoad(camera + depth) - center - view * depth;
+      const offset = centerOfRoad(camera + depth) - center - view * Math.min(depth, 13);
       const projected = focal / depth;
       edges.push({
         y: horizon + projected * cameraHeight,
@@ -60,6 +85,71 @@ if (context && CSS.supports('height', '100dvh')) {
     context.closePath();
     context.fillStyle = roadColor;
     context.fill();
+
+    const project = (x, y, z) => {
+      const depth = z - camera;
+      const size = focal / depth;
+      return {
+        x: originX + size * (x - center - view * Math.min(depth, 13)),
+        y: horizon + size * (cameraHeight - y),
+        depth,
+      };
+    };
+    drawLandmarks(camera, focal, near, project);
+  }
+
+  function drawLandmarks(camera, focal, near, project) {
+    const first = Math.max(0, Math.ceil((camera + near - viewingDistance) / legLength) - 1);
+    const last = Math.min(landmarks.length - 1, Math.floor((camera + 43 - viewingDistance) / legLength) - 1);
+
+    for (let index = last; index >= first; index--) {
+      const z = (index + 1) * legLength + viewingDistance;
+      const x = centerOfRoad(z);
+      const base = project(x, 0, z);
+      const size = focal / base.depth;
+      if (base.x + size < 0 || base.x - size > width) continue;
+      const yaw = 0.32 + Math.sin(index * 1.8) * 0.23;
+      const sine = Math.sin(yaw);
+      const cosine = Math.cos(yaw);
+      const projectedFaces = [];
+
+      for (const face of landmarks[index]) {
+        const points = face.points.map(([offsetX, y, offsetZ]) => project(
+          x + offsetX * cosine - offsetZ * sine,
+          y,
+          z + offsetX * sine + offsetZ * cosine,
+        ));
+        if (points.some(point => point.depth < near * 0.55)) continue;
+        const [a, b, c] = points;
+        const orientation = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+        if (!face.doubleSided && orientation <= 0) continue;
+        projectedFaces.push({ points, fill: face.fill, depth: (a.depth + b.depth + c.depth) / 3 });
+      }
+
+      projectedFaces.sort((a, b) => b.depth - a.depth);
+      context.globalAlpha = clamp((base.depth - near * 0.8) / near, 0.25, 1);
+      context.beginPath();
+      context.ellipse(base.x, base.y, size * 0.67, size * 0.13, 0, 0, Math.PI * 2);
+      context.fillStyle = '#2f273c32';
+      context.fill();
+      context.lineWidth = 0.55;
+      for (const { points: [a, b, c], fill } of projectedFaces) {
+        context.beginPath();
+        context.moveTo(a.x, a.y);
+        context.lineTo(b.x, b.y);
+        context.lineTo(c.x, c.y);
+        context.closePath();
+        context.fillStyle = context.strokeStyle = fill;
+        context.fill();
+        context.stroke();
+      }
+    }
+    context.globalAlpha = 1;
+  }
+
+  function centerActiveStop() {
+    const row = stops[activeStop]?.parentElement;
+    if (row) rail.scrollTop = row.offsetTop - (rail.clientHeight - row.offsetHeight) / 2;
   }
 
   function setActive(index) {
@@ -68,9 +158,14 @@ if (context && CSS.supports('height', '100dvh')) {
     for (const [position, panel] of panels.entries()) {
       panel.hidden = position !== index;
     }
-    stops[activeStop]?.removeAttribute('aria-current');
+    if (activeStop !== -1) {
+      stops[activeStop].removeAttribute('aria-current');
+      stops[activeStop].firstElementChild.textContent = panels[activeStop].dataset.year || '起点';
+    }
     stops[index].setAttribute('aria-current', 'step');
+    stops[index].firstElementChild.textContent = dates[index];
     activeStop = index;
+    centerActiveStop();
     if (moveFocus) panels[index].focus({ preventScroll: true });
     status.textContent = index === 0 ? '' : stops[index].getAttribute('aria-label');
   }
@@ -80,7 +175,7 @@ if (context && CSS.supports('height', '100dvh')) {
     const travel = progress();
     setActive(Math.round(travel));
     stage.style.setProperty('--walk-travel', `${(travel / lastStop) * 100}%`);
-    drawRoad(reducedMotion.matches ? 0 : travel);
+    drawRoad(reducedMotion.matches ? activeStop : travel);
   }
 
   function scheduleUpdate() {
@@ -107,6 +202,7 @@ if (context && CSS.supports('height', '100dvh')) {
     if (previousDistance && previousDistance !== scrollDistance) {
       window.scrollTo(0, previousProgress * scrollDistance);
     }
+    centerActiveStop();
     scheduleUpdate();
   }
 
@@ -135,7 +231,7 @@ if (context && CSS.supports('height', '100dvh')) {
   walk.style.setProperty('--walk-span', '0px');
   document.documentElement.classList.add('walk-ready');
   road.hidden = false;
-  guide.hidden = false;
+  navigation.hidden = false;
   resize();
   setActive(0);
   if (window.location.hash) requestAnimationFrame(followHash);
