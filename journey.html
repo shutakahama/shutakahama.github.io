@@ -9,9 +9,9 @@
   <link rel="alternate" hreflang="ja" href="./journey.html">
   <link rel="alternate" hreflang="en" href="./en/journey.html">
   <link rel="stylesheet" href="./style.css?v=bilingual">
-  <link rel="stylesheet" href="./journey.css?v=episodes">
+  <link rel="stylesheet" href="./journey.css?v=photos">
   <script src="./road-objects.js?v=episodes" defer></script>
-  <script src="./journey.js?v=bilingual" defer></script>
+  <script src="./journey.js?v=photos" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#chapters">本文へスキップ</a>
@@ -32,7 +32,7 @@
         </div>
       </header>
       <main class="walk-content" id="chapters" tabindex="-1">
-        <section class="walk-panel walk-intro" id="start" data-date="起点" tabindex="-1" aria-labelledby="walk-title">
+        <section class="walk-panel walk-intro" id="start" tabindex="-1" aria-labelledby="walk-title">
           <p class="chapter-years">2015 — 現在</p>
           <h1 id="walk-title">これまでの<br>軌跡</h1>
           <a class="start-link" href="#color-maker">歩き始める</a>
@@ -65,16 +65,17 @@
           <p class="chapter-meta"><span class="chapter-years">2019年12月</span> Yahoo! JAPAN Hack Day</p>
           <h2 id="oasushi-title">ハッカソンで「都会のオア鮨」を制作</h2>
           <p>カメラ画像から地図上の位置と向きを推定するパターンマッチングを担当しました。チームで O2O 賞と Happy Hacking 賞を受賞しました。</p>
-          <ul class="chapter-links">
-            <li><a href="https://qiita.com/grouse324/items/74988134a9073568b32d">OpenCVで他のどの記事よりも頑強に特徴量マッチングしてみた(Python, AKAZE)</a></li>
-          </ul>
+          <figure class="chapter-photo chapter-photo-single">
+            <img src="./assets/oasushi.webp" width="1440" height="810" alt="魚へんの漢字が並ぶフィールドを走る寿司型ロボット" loading="lazy" decoding="async">
+            <figcaption><a href="https://qiita.com/grouse324/items/74988134a9073568b32d">OpenCVで他のどの記事よりも頑強に特徴量マッチングしてみた(Python, AKAZE)</a></figcaption>
+          </figure>
         </article>
 
         <article class="walk-panel chapter" id="recommendation" data-year="2021" data-date="2021年3月" data-object="trophy" tabindex="-1" aria-labelledby="recommendation-title">
           <p class="chapter-meta"><span class="chapter-years">2021年3月</span> Yahoo! JAPAN Hack Day</p>
           <h2 id="recommendation-title">Yahoo Hack Day で「ネオネンガ」が最優秀賞を受賞</h2>
           <p>年賀状の体験を作り直す「ネオネンガ」をチームで制作し、最優秀賞を含む4賞を受賞しました。</p>
-          <figure class="chapter-photo chapter-photo-single hack-photo">
+          <figure class="chapter-photo chapter-photo-single">
             <img src="./assets/neo-nenga.webp" width="1000" height="532" alt="ネオネンガの作品タイトル画面" loading="lazy" decoding="async">
             <figcaption><a href="https://techblog.yahoo.co.jp/entry/2021041230132651/">どんな技術が使われた？最優秀賞作品は？Yahoo! JAPAN Hack Day 2021 Online 開催レポート</a></figcaption>
           </figure>
@@ -84,9 +85,10 @@
           <p class="chapter-meta"><span class="chapter-years">2021年3月</span> 個人制作</p>
           <h2 id="spot-title">サイゼリヤの間違い探しを片面だけで解く</h2>
           <p>サイゼリヤの間違い探しを題材に、物体検出を使って片方の絵だけから違いを見つける実験をしました。</p>
-          <ul class="chapter-links">
-            <li><a href="https://qiita.com/grouse324/items/9f49dafc97b78869476f">【人類最難関の挑戦】サイゼリヤの間違い探しを現代技術を駆使し片面だけで解く（深層学習）</a></li>
-          </ul>
+          <figure class="chapter-photo chapter-photo-single">
+            <img src="./assets/spot-the-difference.webp" width="775" height="786" alt="モデルが間違いの候補を赤枠で示した物体検出の結果" loading="lazy" decoding="async">
+            <figcaption><a href="https://qiita.com/grouse324/items/9f49dafc97b78869476f">【人類最難関の挑戦】サイゼリヤの間違い探しを現代技術を駆使し片面だけで解く（深層学習）</a></figcaption>
+          </figure>
         </article>
 
         <article class="walk-panel chapter" id="line" data-year="2021" data-date="2021年4月" data-object="chat" tabindex="-1" aria-labelledby="line-title">
@@ -136,9 +138,8 @@
           <p>2026年3月に Sakana AI に Applied Research Engineer として入社。Sakana AI の研究成果を活用した金融機関向けの AI Agent 開発に取り組んでいます。</p>
         </article>
       </main>
+      <p class="walk-status" aria-live="polite" aria-atomic="true"></p>
       <nav class="walk-nav" aria-label="軌跡を年から辿る" hidden>
-        <p class="walk-guide"><span class="wheel-guide">スクロールで進む</span><span class="touch-guide">スワイプで進む</span></p>
-        <p class="walk-status" aria-live="polite" aria-atomic="true"></p>
         <div class="walk-rail"><ol class="walk-stops"></ol></div>
       </nav>
     </div>

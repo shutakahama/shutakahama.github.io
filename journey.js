@@ -4,24 +4,25 @@ const context = road.getContext('2d');
 if (context && CSS.supports('height', '100dvh')) {
   const walk = document.querySelector('.walk');
   const stage = document.querySelector('.walk-stage');
-  const panels = Array.from(document.querySelectorAll('.walk-panel'));
+  const chapters = Array.from(document.querySelectorAll('.chapter'));
+  const panels = [document.querySelector('.walk-intro'), ...chapters];
   const navigation = document.querySelector('.walk-nav');
   const languageLinks = document.querySelectorAll('.language-nav a');
   const rail = document.querySelector('.walk-rail');
   const stopList = document.querySelector('.walk-stops');
   const status = document.querySelector('.walk-status');
   const yearSuffix = document.documentElement.lang === 'ja' ? '年' : '';
-  const dates = panels.map(panel => panel.dataset.date || `${panel.dataset.year}${yearSuffix}`);
-  const shortDates = panels.map((panel, index) => panel.dataset.year || dates[index]);
-  const stops = panels.map((panel, index) => {
+  const dates = chapters.map(panel => panel.dataset.date || `${panel.dataset.year}${yearSuffix}`);
+  const shortDates = chapters.map((panel, index) => panel.dataset.year || dates[index]);
+  const stops = chapters.map((panel, index) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     const label = document.createElement('span');
     const dot = document.createElement('span');
     const year = panel.dataset.year;
     link.href = `#${panel.id}`;
-    link.setAttribute('aria-label', index === 0 ? dates[index] : `${dates[index]} ${panel.querySelector('h2').textContent}`);
-    link.className = !year || year !== panels[index - 1]?.dataset.year ? 'stop-year' : 'stop-minor';
+    link.setAttribute('aria-label', `${dates[index]} ${panel.querySelector('h2').textContent}`);
+    link.className = year !== chapters[index - 1]?.dataset.year ? 'stop-year' : 'stop-minor';
     label.className = 'stop-label';
     label.textContent = shortDates[index];
     dot.className = 'stop-dot';
@@ -31,9 +32,9 @@ if (context && CSS.supports('height', '100dvh')) {
     stopList.append(item);
     return link;
   });
-  const landmarks = panels.slice(1).map(panel => roadObjects.get(panel.dataset.object) ?? roadObjects.get('marker'));
+  const landmarks = chapters.map(panel => roadObjects.get(panel.dataset.object) ?? roadObjects.get('marker'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const lastStop = stops.length - 1;
+  const lastStop = stops.length;
   const legLength = 8.8;
   const viewingDistance = 6.3;
   let activeStop = -1;
@@ -148,34 +149,41 @@ if (context && CSS.supports('height', '100dvh')) {
   }
 
   function centerActiveStop() {
-    const row = stops[activeStop]?.parentElement;
+    const row = stops[activeStop - 1]?.parentElement;
     if (row) rail.scrollTop = row.offsetTop - (rail.clientHeight - row.offsetHeight) / 2;
   }
 
   function setActive(index) {
     if (index === activeStop) return;
-    const moveFocus = panels[activeStop]?.contains(document.activeElement);
+    const focused = document.activeElement;
+    const moveFocus = panels[activeStop]?.contains(focused) || (index === 0 && navigation.contains(focused));
     for (const [position, panel] of panels.entries()) {
       panel.hidden = position !== index;
     }
-    if (activeStop !== -1) {
-      stops[activeStop].removeAttribute('aria-current');
-      stops[activeStop].firstElementChild.textContent = shortDates[activeStop];
+    const previous = stops[activeStop - 1];
+    if (previous) {
+      previous.removeAttribute('aria-current');
+      previous.firstElementChild.textContent = shortDates[activeStop - 1];
     }
-    stops[index].setAttribute('aria-current', 'step');
-    stops[index].firstElementChild.textContent = dates[index];
+    const current = stops[index - 1];
+    navigation.hidden = !current;
+    if (current) {
+      current.setAttribute('aria-current', 'step');
+      current.firstElementChild.textContent = dates[index - 1];
+    }
     activeStop = index;
     for (const link of languageLinks) link.hash = index === 0 ? '' : panels[index].id;
     centerActiveStop();
     if (moveFocus) panels[index].focus({ preventScroll: true });
-    status.textContent = index === 0 ? '' : stops[index].getAttribute('aria-label');
+    status.textContent = current?.getAttribute('aria-label') ?? '';
   }
 
   function update() {
     frame = 0;
     const travel = progress();
     setActive(Math.round(travel));
-    stage.style.setProperty('--walk-travel', `${(travel / lastStop) * 100}%`);
+    const railProgress = clamp((travel - 1) / Math.max(lastStop - 1, 1), 0, 1);
+    stage.style.setProperty('--walk-travel', `${railProgress * 100}%`);
     drawRoad(reducedMotion.matches ? activeStop : travel);
   }
 
@@ -213,10 +221,14 @@ if (context && CSS.supports('height', '100dvh')) {
     if (focus) panels[index].focus({ preventScroll: true });
   }
 
+  function indexForHash(hash) {
+    return panels.findIndex(panel => `#${panel.id}` === hash);
+  }
+
   function followLink(event) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const hash = event.currentTarget.hash;
-    const index = stops.findIndex(stop => stop.hash === hash);
+    const index = indexForHash(hash);
     if (index === -1) return;
     event.preventDefault();
     if (window.location.hash !== hash) window.history.pushState(null, '', hash);
@@ -224,20 +236,35 @@ if (context && CSS.supports('height', '100dvh')) {
   }
 
   function followHash() {
-    const hash = window.location.hash || '#start';
-    const index = stops.findIndex(stop => stop.hash === hash);
+    const index = indexForHash(window.location.hash || '#start');
     if (index !== -1) goToStop(index);
+  }
+
+  function continuePastChapter(event) {
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.metaKey) return;
+    const { deltaMode, deltaX, deltaY } = event;
+    if (!deltaY || Math.abs(deltaX) >= Math.abs(deltaY)) return;
+
+    const chapter = event.currentTarget;
+    const end = chapter.scrollHeight - chapter.clientHeight;
+    if (end <= 1) return;
+    const canReadFurther = deltaY > 0 ? chapter.scrollTop < end - 1 : chapter.scrollTop > 1;
+    if (canReadFurther) return;
+
+    const unit = [1, 16, stage.clientHeight][deltaMode] ?? 1;
+    event.preventDefault();
+    window.scrollBy(0, deltaY * unit);
   }
 
   walk.style.setProperty('--walk-span', '0px');
   document.documentElement.classList.add('walk-ready');
   road.hidden = false;
-  navigation.hidden = false;
   resize();
   setActive(0);
   if (window.location.hash) requestAnimationFrame(followHash);
 
   stops.forEach(stop => stop.addEventListener('click', followLink));
+  chapters.forEach(chapter => chapter.addEventListener('wheel', continuePastChapter, { passive: false }));
   document.querySelector('.start-link').addEventListener('click', followLink);
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('hashchange', followHash);
