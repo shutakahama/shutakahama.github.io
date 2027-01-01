@@ -3,184 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="高濱修輔（Shusuke Takahama）。色を再現する装置から、病理画像の研究、推薦システム、AIエージェントへ。">
+  <meta name="description" content="高濱修輔（Shusuke Takahama）のプロフィールとリンク。">
   <meta name="theme-color" content="#f7f7f3">
   <title>Shusuke Takahama | 高濱 修輔</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./journey.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=walk">
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">本文へスキップ</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="#top" aria-label="Shusuke Takahama トップ" lang="en">ST<span>.</span></a>
-      <nav class="navigation" aria-label="メインナビゲーション">
-        <a href="#journey">軌跡</a>
-        <a href="#works">制作と出版</a>
-        <a href="#links">リンク</a>
-      </nav>
-      <a class="header-link" href="https://github.com/shutakahama">GitHub</a>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="container hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <h1 id="page-title" lang="en"><span>Shusuke</span> <span>Takahama<span class="period">.</span></span></h1>
-        <div class="hero-person">
-          <img class="portrait" src="./assets/portrait.webp" width="420" height="449" alt="高濱修輔の顔写真">
-          <p class="name-ja">高濱 修輔</p>
-        </div>
-        <p class="hero-intro">色を再現する装置から、病理画像の研究、推薦システム、<span>AIエージェントへ。</span></p>
-        <a class="button" href="#journey">これまでを辿る</a>
-      </div>
-      <figure class="hero-visual">
-        <img class="hero-image" src="./assets/cartagena.webp" alt="サンフェリペ要塞から見たコロンビア・カルタヘナの街並み" width="1440" height="1080" fetchpriority="high">
-        <figcaption class="hero-caption">
-          <a href="https://note.com/grouse324/n/n490c56b6c7b7">学会で訪れたカルタヘナ</a>
-          <span lang="en">2023 · COLOMBIA</span>
-        </figcaption>
-      </figure>
-    </section>
-
-    <section class="journey" id="journey" aria-labelledby="journey-title">
-      <div class="container">
-        <div class="section-heading">
-          <h2 id="journey-title">これまでの軌跡</h2>
-          <p class="label">2015 — 現在</p>
-        </div>
-
-        <div class="journey-layout">
-          <nav class="chapter-index" aria-label="軌跡を年から辿る">
-            <ol class="index-list">
-              <li><a href="#color-maker" aria-label="2015年 ものづくり"><span class="index-year">2015</span><span class="index-topic">ものづくり</span></a></li>
-              <li><a href="#research" aria-label="2019年 病理画像"><span class="index-year">2019</span><span class="index-topic">病理画像</span></a></li>
-              <li><a href="#recommendation" aria-label="2021年 推薦システム"><span class="index-year">2021</span><span class="index-topic">推薦システム</span></a></li>
-              <li><a href="#eversteel" aria-label="2023年 鉄スクラップ"><span class="index-year">2023</span><span class="index-topic">鉄スクラップ</span></a></li>
-              <li><a href="#sakana" aria-label="2026年 AIエージェント"><span class="index-year">2026</span><span class="index-topic">AIエージェント</span></a></li>
-            </ol>
-          </nav>
-
-          <div class="chapters">
-            <article class="chapter" id="color-maker" aria-labelledby="color-title">
-              <p class="chapter-date"><span class="years">2015—2019</span><span class="affiliation">東京大学 工学部</span></p>
-              <div class="chapter-copy">
-                <h3 id="color-title">見つけた色を、<br>絵の具でつくる</h3>
-                <p>機械情報工学科で機械と情報を学びました。学部の制作演習では、身の回りのものの色をセンサーで読み取り、絵の具を混ぜて再現する装置「Color Maker」をつくりました。大学時代はオーケストラでオーボエを吹き、アカペラでも歌っていました。</p>
-              </div>
-              <figure class="archive-figure">
-                <div class="archive-frame maker-frame">
-                  <img src="./assets/color-maker.webp" alt="絵の具を混ぜて色を再現する装置 Color Maker の全体写真" loading="lazy" decoding="async">
-                </div>
-                <figcaption><span>制作した装置「Color Maker」</span><a href="https://github.com/shutakahama/Color_maker">GitHub</a></figcaption>
-              </figure>
-            </article>
-
-            <article class="chapter" id="research" aria-labelledby="research-title">
-              <p class="chapter-date"><span class="years">2019—2023</span><span class="affiliation">東京大学・原田研究室</span></p>
-              <div class="chapter-copy">
-                <h3 id="research-title">病理画像の中に、<br>異常の手がかりを探す</h3>
-                <p>病理画像を解析する深層学習を研究しました。卒業研究を ICCV 2019 でポスター発表し、少ないラベル情報で画像内の領域を分類する修士研究「DAMIL」を ISBI 2023 で口頭発表しました。</p>
-              </div>
-              <div class="archive-pair">
-                <figure class="archive-figure">
-                  <div class="archive-frame research-frame iccv-frame">
-                    <img src="./assets/iccv.webp" alt="ソウルで開催された ICCV 2019 に掲示した病理画像分類の研究ポスター" loading="lazy" decoding="async">
-                  </div>
-                  <figcaption><span>ICCV 2019 · ソウル</span><a href="https://grouse324.hatenablog.com/entry/2019/11/05/210900">参加記</a></figcaption>
-                </figure>
-                <figure class="archive-figure">
-                  <div class="archive-frame research-frame isbi-frame">
-                    <img src="./assets/isbi.webp" alt="カルタヘナで開催された ISBI 2023 での口頭発表の様子" loading="lazy" decoding="async">
-                  </div>
-                  <figcaption><span>ISBI 2023 · カルタヘナ</span><a href="https://note.com/grouse324/n/n490c56b6c7b7">発表記</a></figcaption>
-                </figure>
-              </div>
-              <ul class="related-links" aria-label="研究へのリンク">
-                <li><a href="https://research.nii.ac.jp/rc4mb/publication/2019/07/24/kurose-iccv2019.html">ICCV 2019 の論文情報</a></li>
-                <li><a href="https://arxiv.org/abs/2304.03537">DAMIL の論文</a></li>
-                <li><a href="https://github.com/shutakahama/DAMIL">DAMIL の実装</a></li>
-              </ul>
-            </article>
-
-            <article class="chapter" id="recommendation" aria-labelledby="recommendation-title">
-              <p class="chapter-date"><span class="years">2021—2026</span><span class="affiliation">LINE・LINEヤフー</span></p>
-              <div class="chapter-copy">
-                <h3 id="recommendation-title">日常のサービスに、<br>推薦を組み込む</h3>
-                <p>LINE に入社し、スタンプや公式アカウントなど複数のサービスで、推薦や画像認識を使った改善に携わりました。2021年の Hack Day では、チームで制作した「ネオネンガ」が最優秀賞を受賞しました。</p>
-              </div>
-              <figure class="archive-figure">
-                <div class="archive-frame hack-frame">
-                  <img src="./assets/neo-nenga.webp" alt="チームで制作した『ネオネンガ』の作品タイトル画面" loading="lazy" decoding="async">
-                </div>
-                <figcaption><span>Yahoo! JAPAN Hack Day 2021 最優秀賞「ネオネンガ」</span><a href="https://techblog.yahoo.co.jp/entry/2021041230132651/">開催レポート</a></figcaption>
-              </figure>
-              <ul class="related-links">
-                <li><a href="https://speakerdeck.com/lycorp_recruit_jp/lineyahunoji-jie-xue-xi-enziniahadonnashi-shi">LINEヤフーでの仕事を紹介した登壇資料</a></li>
-              </ul>
-            </article>
-
-            <article class="chapter" id="eversteel" aria-labelledby="eversteel-title">
-              <p class="chapter-date"><span class="years">2023—</span><span class="affiliation">EVERSTEEL（業務委託）</span></p>
-              <div class="chapter-copy">
-                <h3 id="eversteel-title">鉄スクラップの画像から、<br>異物を見つける</h3>
-                <p>鉄スクラップの画像から異物を検出するモデルの開発に携わりました。モデルを継続的に改善できるよう、Metaflow と AWS Batch を使った学習・実験管理の仕組みを整えました。</p>
-              </div>
-              <ul class="related-links">
-                <li><a href="https://zenn.dev/eversteel_tech/articles/00c6047314470a">学習・実験管理の技術記事</a></li>
-              </ul>
-            </article>
-
-            <article class="chapter chapter-current" id="sakana" aria-labelledby="sakana-title">
-              <p class="chapter-date"><span class="years">2026—</span><span class="affiliation">Sakana AI</span></p>
-              <h3 id="sakana-title">AIエージェントの<br>応用研究へ</h3>
-              <p>2026年3月に Sakana AI に加わり、応用研究に取り組んでいます。現在の関心領域の一つは AIエージェントです。</p>
-              <a href="https://www.linkedin.com/in/shusuke-takahama-1244a6176/">LinkedIn のプロフィール</a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container works" id="works" aria-labelledby="works-title">
-      <div class="section-heading">
-        <h2 id="works-title">制作と出版</h2>
-        <a class="text-link" href="https://github.com/shutakahama?tab=repositories">リポジトリ一覧</a>
-      </div>
-      <div class="work-grid">
-        <article class="work-item">
-          <p class="label">2019 · Hack Day</p>
-          <h3>都会のオア鮨</h3>
-          <p>パターンマッチングで、カメラ画像から地図上の位置と向きを推定。チームで O2O 賞と観客投票賞を受賞しました。</p>
-          <a class="text-link" href="https://qiita.com/grouse324/items/74988134a9073568b32d">Qiita の制作記録</a>
-        </article>
-        <article class="work-item">
-          <p class="label">2021 · 個人制作</p>
-          <h3>片面だけで間違い探し</h3>
-          <p>サイゼリヤの間違い探しを題材に、物体検出を使って片方の絵だけから違いを見つける実験をしました。</p>
-          <a class="text-link" href="https://qiita.com/grouse324/items/9f49dafc97b78869476f">Qiita の実験記事</a>
-        </article>
-        <article class="work-item">
-          <p class="label">2025 · 共訳</p>
-          <h3>機械学習のための<br>プライバシー保護</h3>
-          <p>データのプライバシーに配慮した機械学習の手法を扱う書籍の共訳に参加しました。</p>
-          <a class="text-link" href="https://www.kyoritsu-pub.co.jp/book/b10134071.html">共立出版の書籍情報</a>
-        </article>
-      </div>
-    </section>
+<body class="profile-page">
+  <main class="profile">
+    <img class="profile-photo" src="./assets/portrait.webp" width="420" height="449" alt="高濱修輔の顔写真">
+    <h1 lang="en">Shusuke Takahama</h1>
+    <p class="profile-name">高濱 修輔</p>
+    <nav class="profile-links" aria-label="外部プロフィール">
+      <a href="https://www.linkedin.com/in/shusuke-takahama-1244a6176/">LinkedIn</a>
+      <a href="https://github.com/shutakahama">GitHub</a>
+      <a href="https://qiita.com/grouse324">Qiita</a>
+      <a href="https://note.com/grouse324">note</a>
+      <a href="https://atcoder.jp/users/s570704">AtCoder</a>
+    </nav>
+    <a class="profile-journey" href="./journey.html">これまでの軌跡</a>
   </main>
-
-  <footer class="site-footer" id="links">
-    <div class="container footer-inner">
-      <a class="footer-name" href="#top" lang="en">Shusuke Takahama<span>.</span></a>
-      <nav aria-label="外部プロフィール" class="footer-links">
-        <a href="https://www.linkedin.com/in/shusuke-takahama-1244a6176/">LinkedIn</a>
-        <a href="https://github.com/shutakahama">GitHub</a>
-        <a href="https://qiita.com/grouse324">Qiita</a>
-        <a href="https://note.com/grouse324">note</a>
-        <a href="https://atcoder.jp/users/s570704">AtCoder</a>
-      </nav>
-    </div>
-  </footer>
 </body>
 </html>
