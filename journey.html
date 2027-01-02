@@ -9,9 +9,9 @@
   <link rel="alternate" hreflang="ja" href="./journey.html">
   <link rel="alternate" hreflang="en" href="./en/journey.html">
   <link rel="stylesheet" href="./style.css?v=bilingual">
-  <link rel="stylesheet" href="./journey.css?v=photos">
+  <link rel="stylesheet" href="./journey.css?v=forward">
   <script src="./road-objects.js?v=episodes" defer></script>
-  <script src="./journey.js?v=photos" defer></script>
+  <script src="./journey.js?v=forward" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#chapters">本文へスキップ</a>
@@ -37,6 +37,16 @@
           <h1 id="walk-title">これまでの<br>軌跡</h1>
           <a class="start-link" href="#color-maker">歩き始める</a>
         </section>
+
+        <article class="walk-panel chapter" id="color-maker" data-year="2015" data-date="2015–19" data-object="paint" tabindex="-1" aria-labelledby="color-title">
+          <p class="chapter-meta"><span class="chapter-years">2015—2019</span> 東京大学 工学部</p>
+          <h2 id="color-title">色を再現する装置「Color Maker」を制作</h2>
+          <p>工学部で機械と情報を学び、身の回りの色をセンサーで読み取って絵の具で再現する装置「Color Maker」をつくりました。</p>
+          <figure class="chapter-photo chapter-photo-single">
+            <img src="./assets/color-maker.webp" width="1440" height="931" alt="色を再現する装置 Color Maker の実機" loading="lazy" decoding="async">
+            <figcaption><a href="https://github.com/shutakahama/Color_maker">Color_maker</a></figcaption>
+          </figure>
+        </article>
 
         <article class="walk-panel chapter" id="color-maker" data-year="2015" data-date="2015–19" data-object="paint" tabindex="-1" aria-labelledby="color-title">
           <p class="chapter-meta"><span class="chapter-years">2015—2019</span> 東京大学 工学部</p>
@@ -144,5 +154,11 @@
       </nav>
     </div>
   </div>
+  <dialog class="chapter-dialog" data-open-label="詳しく見る" aria-labelledby="chapter-dialog-title">
+    <form method="dialog" class="chapter-dialog-controls">
+      <button type="submit" autofocus>閉じる</button>
+    </form>
+    <div class="chapter chapter-dialog-body"></div>
+  </dialog>
 </body>
 </html>

@@ -1,16 +1,39 @@
 const road = document.querySelector('.road');
 const context = road.getContext('2d');
+const details = document.querySelector('.chapter-dialog');
 
-if (context && CSS.supports('height', '100dvh')) {
+if (context && typeof details?.showModal === 'function' && CSS.supports('height', '100dvh')) {
   const walk = document.querySelector('.walk');
   const stage = document.querySelector('.walk-stage');
-  const chapters = Array.from(document.querySelectorAll('.chapter'));
+  const chapters = Array.from(document.querySelectorAll('.walk-panel.chapter'));
   const panels = [document.querySelector('.walk-intro'), ...chapters];
   const navigation = document.querySelector('.walk-nav');
   const languageLinks = document.querySelectorAll('.language-nav a');
   const rail = document.querySelector('.walk-rail');
   const stopList = document.querySelector('.walk-stops');
   const status = document.querySelector('.walk-status');
+  const detailsBody = details.querySelector('.chapter-dialog-body');
+  const previews = chapters.map(chapter => {
+    const body = document.createElement('div');
+    const button = document.createElement('button');
+    body.className = 'chapter-preview';
+    body.append(...chapter.childNodes);
+    button.className = 'chapter-open';
+    button.type = 'button';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.textContent = details.dataset.openLabel;
+    button.hidden = true;
+    button.addEventListener('click', () => {
+      const content = body.cloneNode(true);
+      content.querySelector('h2').id = 'chapter-dialog-title';
+      detailsBody.replaceChildren(...content.childNodes);
+      details.showModal();
+      detailsBody.scrollTop = 0;
+    });
+    body.querySelector('img')?.addEventListener('load', fitChapter);
+    chapter.append(body, button);
+    return { chapter, body, button };
+  });
   const yearSuffix = document.documentElement.lang === 'ja' ? '年' : '';
   const dates = chapters.map(panel => panel.dataset.date || `${panel.dataset.year}${yearSuffix}`);
   const shortDates = chapters.map((panel, index) => panel.dataset.year || dates[index]);
@@ -96,7 +119,30 @@ if (context && CSS.supports('height', '100dvh')) {
         depth,
       };
     };
+    drawRoadMarks(camera, near, halfRoad, project);
     drawLandmarks(camera, focal, near, project);
+  }
+
+  function drawRoadMarks(camera, near, halfRoad, project) {
+    const spacing = 3.8;
+    const start = Math.ceil((camera + near) / spacing) * spacing;
+    const halfMark = halfRoad * 0.055;
+    for (let z = start; z < camera + 26; z += spacing) {
+      const end = z + 0.34;
+      const a = project(centerOfRoad(z) - halfMark, 0, z);
+      const b = project(centerOfRoad(end) - halfMark, 0, end);
+      const c = project(centerOfRoad(end) + halfMark, 0, end);
+      const d = project(centerOfRoad(z) + halfMark, 0, z);
+      const opacity = clamp((26 - a.depth) / 24, 0, 1) * 0.37;
+      context.fillStyle = `rgba(250, 248, 245, ${opacity})`;
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.lineTo(c.x, c.y);
+      context.lineTo(d.x, d.y);
+      context.closePath();
+      context.fill();
+    }
   }
 
   function drawLandmarks(camera, focal, near, project) {
@@ -153,6 +199,17 @@ if (context && CSS.supports('height', '100dvh')) {
     if (row) rail.scrollTop = row.offsetTop - (rail.clientHeight - row.offsetHeight) / 2;
   }
 
+  function fitChapter() {
+    const preview = previews[activeStop - 1];
+    if (!preview) return;
+    const { chapter, body, button } = preview;
+    chapter.classList.remove('chapter-condensed');
+    button.hidden = true;
+    const needsDetails = body.scrollHeight > body.clientHeight + 1;
+    chapter.classList.toggle('chapter-condensed', needsDetails);
+    button.hidden = !needsDetails;
+  }
+
   function setActive(index) {
     if (index === activeStop) return;
     const focused = document.activeElement;
@@ -172,6 +229,7 @@ if (context && CSS.supports('height', '100dvh')) {
       current.firstElementChild.textContent = dates[index - 1];
     }
     activeStop = index;
+    fitChapter();
     for (const link of languageLinks) link.hash = index === 0 ? '' : panels[index].id;
     centerActiveStop();
     if (moveFocus) panels[index].focus({ preventScroll: true });
@@ -212,6 +270,7 @@ if (context && CSS.supports('height', '100dvh')) {
       window.scrollTo(0, previousProgress * scrollDistance);
     }
     centerActiveStop();
+    fitChapter();
     scheduleUpdate();
   }
 
@@ -240,22 +299,6 @@ if (context && CSS.supports('height', '100dvh')) {
     if (index !== -1) goToStop(index);
   }
 
-  function continuePastChapter(event) {
-    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.metaKey) return;
-    const { deltaMode, deltaX, deltaY } = event;
-    if (!deltaY || Math.abs(deltaX) >= Math.abs(deltaY)) return;
-
-    const chapter = event.currentTarget;
-    const end = chapter.scrollHeight - chapter.clientHeight;
-    if (end <= 1) return;
-    const canReadFurther = deltaY > 0 ? chapter.scrollTop < end - 1 : chapter.scrollTop > 1;
-    if (canReadFurther) return;
-
-    const unit = [1, 16, stage.clientHeight][deltaMode] ?? 1;
-    event.preventDefault();
-    window.scrollBy(0, deltaY * unit);
-  }
-
   walk.style.setProperty('--walk-span', '0px');
   document.documentElement.classList.add('walk-ready');
   road.hidden = false;
@@ -264,7 +307,7 @@ if (context && CSS.supports('height', '100dvh')) {
   if (window.location.hash) requestAnimationFrame(followHash);
 
   stops.forEach(stop => stop.addEventListener('click', followLink));
-  chapters.forEach(chapter => chapter.addEventListener('wheel', continuePastChapter, { passive: false }));
+  details.addEventListener('close', () => detailsBody.replaceChildren());
   document.querySelector('.start-link').addEventListener('click', followLink);
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('hashchange', followHash);
