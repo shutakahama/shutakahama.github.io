@@ -232,6 +232,7 @@
   grid-template-rows: auto minmax(0, 1fr);
   isolation: isolate;
   overflow: clip;
+  touch-action: pan-x pinch-zoom;
   background: radial-gradient(ellipse at 82% 12%, #eee9f4, transparent 68%), var(--walk-paper);
 }
 

@@ -57,6 +57,7 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
   });
   const landmarks = chapters.map(panel => roadObjects.get(panel.dataset.object) ?? roadObjects.get('marker'));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mac = navigator.platform.startsWith('Mac');
   const lastStop = stops.length;
   const legLength = 8.8;
   const viewingDistance = 6.3;
@@ -67,6 +68,7 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
   let horizon = 0;
   let frame = 0;
   let roadColor;
+  let touch;
 
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const progress = () => clamp(window.scrollY / scrollDistance, 0, lastStop);
@@ -299,6 +301,36 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
     if (index !== -1) goToStop(index);
   }
 
+  function followMacWheel(event) {
+    if (!event.cancelable || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const unit = [1, 16, stage.clientHeight][event.deltaMode] ?? 1;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    // With macOS natural scrolling, a downward drag arrives as a negative wheel delta.
+    event.preventDefault();
+    window.scrollBy(0, -event.deltaY * unit);
+  }
+
+  function startTouch(event) {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    touch = { id: event.pointerId, x: event.clientX, y: event.clientY, walking: false };
+  }
+
+  function moveTouch(event) {
+    if (touch?.id !== event.pointerId) return;
+    const distance = event.clientY - touch.y;
+    if (!touch.walking) {
+      if (Math.abs(distance) < 8 || Math.abs(distance) <= Math.abs(event.clientX - touch.x)) return;
+      touch.walking = true;
+      stage.setPointerCapture(event.pointerId);
+    }
+    touch.y = event.clientY;
+    window.scrollBy(0, distance);
+  }
+
+  function endTouch(event) {
+    if (touch?.id === event.pointerId) touch = undefined;
+  }
+
   walk.style.setProperty('--walk-span', '0px');
   document.documentElement.classList.add('walk-ready');
   road.hidden = false;
@@ -309,6 +341,11 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
   stops.forEach(stop => stop.addEventListener('click', followLink));
   details.addEventListener('close', () => detailsBody.replaceChildren());
   document.querySelector('.start-link').addEventListener('click', followLink);
+  if (mac) stage.addEventListener('wheel', followMacWheel, { passive: false });
+  stage.addEventListener('pointerdown', startTouch);
+  stage.addEventListener('pointermove', moveTouch);
+  stage.addEventListener('pointerup', endTouch);
+  stage.addEventListener('pointercancel', endTouch);
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('hashchange', followHash);
   window.addEventListener('pageshow', scheduleUpdate);
