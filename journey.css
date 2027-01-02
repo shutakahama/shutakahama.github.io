@@ -32,7 +32,7 @@
 .walk-panel + .walk-panel { margin-top: 2rem; }
 
 .walk-intro h1 {
-  margin: 0.55rem 0 1.45rem;
+  margin: 0;
   font-size: clamp(3.15rem, 7.6vw, 7rem);
   font-weight: 720;
   letter-spacing: -0.085em;
@@ -45,35 +45,10 @@
   letter-spacing: 0.045em;
 }
 
-.start-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.8rem;
-  padding: 0.55rem 1.05rem;
-  border-radius: 1.5rem;
-  background: var(--ink);
-  color: white;
-  font-size: 0.875rem;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.start-link:hover { background: var(--accent); }
-
 .chapter {
   padding: clamp(1.05rem, 2.8vw, 1.8rem);
   border: 1px solid #ddd8e1;
   background: #fbfaf7;
-}
-
-.chapter-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.8rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 650;
 }
 
 .chapter h2 {
@@ -87,7 +62,7 @@
   overflow-wrap: anywhere;
 }
 
-:is(.chapter, .chapter-body) > p:not(.chapter-meta) { color: var(--muted); }
+:is(.chapter, .chapter-body) > p:not(.chapter-years) { color: var(--muted); }
 .chapter a { color: var(--accent); text-underline-offset: 0.22em; }
 
 .chapter-photo-single { margin-top: 0.9rem; }
@@ -272,7 +247,7 @@
 }
 .walk-panel:focus { outline: none; }
 .chapter:focus-visible { border-color: #b1a2ce; }
-.walk-ready .chapter > :is(.chapter-meta, h2) { flex: none; }
+.walk-ready .chapter > :is(.chapter-years, h2) { flex: none; }
 .walk-ready .chapter-photo img { max-height: min(55dvh, 27rem); }
 
 .chapter-body {

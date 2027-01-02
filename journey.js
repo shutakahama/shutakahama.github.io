@@ -326,7 +326,6 @@ if (context && CSS.supports('height', '100dvh')) {
   if (window.location.hash) requestAnimationFrame(followHash);
 
   stops.forEach(stop => stop.addEventListener('click', followLink));
-  document.querySelector('.start-link').addEventListener('click', followLink);
   if (mac) stage.addEventListener('wheel', followMacWheel, { passive: false });
   stage.addEventListener('pointerdown', startTouch);
   stage.addEventListener('pointermove', moveTouch);
