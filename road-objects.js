@@ -325,8 +325,118 @@ const roadObjects = (() => {
   rings(marker, [[0, 0, 0, 0.29, 0.26], [0.23, 0, 0, 0.32, 0.3], [0.97, 0, 0, 0.22, 0.2]], 5, [142, 126, 181]);
   rings(marker, [[0.97, 0, 0, 0.22, 0.2], [1.22, 0, 0, 0.13, 0.13]], 5, pale);
 
+  function tree(leaves, tips) {
+    const mesh = [];
+    block(mesh, 0, 0, 0, 0.12, 0.68, 0.12, [137, 113, 93]);
+    rings(mesh, [[0.48, 0, 0, 0.26, 0.28], [0.79, -0.03, 0, 0.59, 0.47],
+      [1.27, 0.06, 0.035, 0.40, 0.39], [1.66, -0.08, 0.05, 0.06, 0.07]], 6, leaves);
+    rings(mesh, [[0.65, 0.3, 0.09, 0.22, 0.16], [0.93, 0.39, 0.11, 0.36, 0.31],
+      [1.29, 0.31, 0.12, 0.05, 0.06]], 5, tips);
+    return mesh;
+  }
+
+  const woodland = tree([139, 162, 121], [160, 176, 129]);
+  const cherry = tree([217, 167, 173], [231, 191, 191]);
+  const cedar = [];
+  block(cedar, 0, 0, 0, 0.1, 0.61, 0.1, [128, 113, 96]);
+  for (const [y, radius] of [[0.34, 0.51], [0.74, 0.43], [1.14, 0.3]]) {
+    rings(cedar, [[y, 0, 0, radius, radius], [y + 0.79, 0.02, 0.04, 0.025, 0.025]], 6, [119, 151, 131]);
+  }
+
+  const farmhouse = [];
+  block(farmhouse, 0, 0, 0, 1.26, 0.64, 0.91, [206, 186, 158]);
+  rings(farmhouse, [[0.63, 0, 0, 1.0, 0.76], [1.06, 0, 0, 0.53, 0.02]], 4, [129, 125, 129], Math.PI / 4);
+  block(farmhouse, 0.24, 0, -0.45, 0.24, 0.41, 0.04, [130, 114, 104]);
+  block(farmhouse, -0.24, 0.26, -0.45, 0.29, 0.22, 0.04, [149, 169, 164]);
+
+  function building(width, floors, wall, glazing) {
+    const mesh = [];
+    const floorHeight = 0.45;
+    const height = floors * floorHeight;
+    block(mesh, 0, 0, 0, width, height, 1.1, wall);
+    block(mesh, 0, height, 0, width + 0.075, 0.13, 1.16, wall);
+    block(mesh, width * 0.18, height + 0.13, 0.16, width * 0.33, 0.22, 0.45, wall);
+    for (let floor = 0; floor < floors; floor++) {
+      const y = 0.17 + floor * floorHeight;
+      const z = -0.552;
+      panel(mesh, [[width * -0.34, y, z], [width * 0.34, y, z],
+        [width * 0.34, y + 0.16, z], [width * -0.34, y + 0.16, z]], glazing);
+    }
+    return mesh;
+  }
+
+  const townhouse = building(1.52, 2, [210, 191, 169], [154, 159, 150]);
+  const apartment = building(1.36, 4, [190, 181, 179], [155, 161, 169]);
+  const office = building(1.13, 7, [171, 183, 193], [137, 158, 179]);
+  const tower = building(1.29, 9, [177, 176, 195], [146, 152, 176]);
+
+  const torii = [];
+  const vermilion = [177, 107, 94];
+  for (const x of [-0.48, 0.48]) {
+    block(torii, x, 0, 0, 0.17, 0.14, 0.2, slate);
+    rings(torii, [[0.13, x, 0, 0.092, 0.092], [1.3, x * 0.92, 0, 0.071, 0.071]], 7, vermilion);
+  }
+  block(torii, 0, 0.99, 0, 1.18, 0.1, 0.13, vermilion);
+  block(torii, 0, 1.25, 0, 1.42, 0.13, 0.21, vermilion);
+  block(torii, 0, 1.38, 0, 1.56, 0.08, 0.25, [116, 101, 111]);
+
+  const schoolBus = [];
+  const busGreen = [97, 153, 145];
+  const busGlass = [129, 170, 179];
+  for (const x of [-0.365, 0.365]) {
+    for (const z of [-0.46, 0.46]) block(schoolBus, x, 0, z, 0.15, 0.26, 0.25, navy);
+  }
+  block(schoolBus, 0, 0.13, 0, 0.79, 0.27, 1.49, busGreen);
+  block(schoolBus, 0, 0.40, 0.035, 0.76, 0.39, 1.42, cream);
+  block(schoolBus, 0, 0.77, 0.035, 0.79, 0.075, 1.45, pale);
+  block(schoolBus, 0, 0.49, -0.686, 0.64, 0.20, 0.035, busGlass);
+  for (const x of [-0.38, 0.38]) {
+    for (const z of [-0.4, 0.02, 0.44]) block(schoolBus, x, 0.49, z, 0.028, 0.19, 0.32, busGlass);
+  }
+  for (const x of [-0.28, 0.28]) block(schoolBus, x, 0.265, -0.757, 0.12, 0.075, 0.043, cream);
+
+  const busStop = [];
+  block(busStop, -0.38, 0, 0, 0.06, 1.14, 0.06, slate);
+  rings(busStop, [[0.91, -0.38, 0, 0.16, 0.06], [1.19, -0.38, 0, 0.17, 0.06]], 8, busGreen);
+  for (const x of [-0.03, 0.55]) block(busStop, x, 0, 0, 0.075, 0.34, 0.16, slate);
+  block(busStop, 0.26, 0.33, 0, 0.71, 0.09, 0.29, [167, 131, 98]);
+
+  const tennis = [];
+  const racketPoint = (x, y, z) => [0.12 + x * 0.32 + y * 0.085, 0.98 + y * 0.43, z];
+  rings(tennis, [[0, -0.23, 0, 0.078, 0.066], [0.29, -0.15, 0, 0.061, 0.061]], 6, navy);
+  rings(tennis, [[0.26, -0.16, 0, 0.035, 0.03], [0.64, 0.027, 0, 0.055, 0.03]], 6, busGreen);
+  for (let side = 0; side < 12; side++) {
+    const angle = side * Math.PI / 6;
+    const next = (side + 1) * Math.PI / 6;
+    panel(tennis, [racketPoint(Math.cos(angle), Math.sin(angle), -0.01),
+      racketPoint(Math.cos(next), Math.sin(next), -0.01),
+      racketPoint(Math.cos(next) * 0.84, Math.sin(next) * 0.86, -0.01),
+      racketPoint(Math.cos(angle) * 0.84, Math.sin(angle) * 0.86, -0.01)], busGreen);
+  }
+  for (const offset of [-0.54, -0.27, 0, 0.27, 0.54]) {
+    const span = Math.sqrt(0.84 ** 2 - offset ** 2);
+    panel(tennis, [racketPoint(offset, -span, 0), racketPoint(offset + 0.025, -span, 0),
+      racketPoint(offset + 0.025, span, 0), racketPoint(offset, span, 0)], cream);
+    panel(tennis, [racketPoint(-span, offset, 0), racketPoint(span, offset, 0),
+      racketPoint(span, offset + 0.023, 0), racketPoint(-span, offset + 0.023, 0)], cream);
+  }
+  rings(tennis, [[0, 0.45, -0.16, 0.05, 0.05], [0.12, 0.45, -0.16, 0.12, 0.12],
+    [0.23, 0.45, -0.16, 0.045, 0.045]], 8, [238, 231, 212]);
+
+  const application = [];
+  block(application, 0, 0, 0, 1.21, 0.12, 0.62, slate);
+  block(application, 0, 0.12, 0.06, 0.96, 1.13, 0.16, [146, 158, 178]);
+  block(application, 0, 0.19, -0.033, 0.82, 0.99, 0.048, [249, 239, 220]);
+  block(application, 0, 1.12, -0.07, 0.36, 0.16, 0.09, navy);
+  for (const [y, width] of [[0.92, 0.48], [0.76, 0.61], [0.61, 0.54]]) {
+    block(application, -0.30 + width / 2, y, -0.065, width, 0.043, 0.025, slate);
+  }
+  panel(application, [[0.05, 0.46, -0.064], [0.11, 0.5, -0.064], [0.35, 0.26, -0.064], [0.29, 0.22, -0.064]], orange);
+  panel(application, [[0.29, 0.5, -0.067], [0.35, 0.46, -0.067], [0.11, 0.22, -0.067], [0.05, 0.26, -0.067]], orange);
+
   return new Map(Object.entries({
     watercolor, book, microphone, campus, paint, microscope, sushi, terminal, heritage, trophy,
     magnifier, chat, statistics, finishLine, lectern, steel, chorus, fish, cradle, oboe, dormitory, wedding, marker,
+    woodland, cherry, cedar, farmhouse, townhouse, apartment, office, tower, torii, schoolBus, busStop, tennis, application,
   }));
 })();

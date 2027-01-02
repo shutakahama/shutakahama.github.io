@@ -49,6 +49,11 @@ if (context && CSS.supports('height', '100dvh')) {
   const lastStop = stops.length;
   const legLength = 8.8;
   const viewingDistance = 6.3;
+  const landmarkDistance = index => (index + 1) * legLength + viewingDistance;
+  const cues = chapters.flatMap((chapter, index) => chapter.dataset.scenery
+    ? [{ kind: chapter.dataset.scenery, z: landmarkDistance(index) }]
+    : []);
+  const scenery = createRoadScenery(centerOfRoad, cues, lastStop * legLength);
   let activeStop = -1;
   let scrollDistance = 0;
   let width = 0;
@@ -79,6 +84,18 @@ if (context && CSS.supports('height', '100dvh')) {
     const near = (focal * cameraHeight) / (height - horizon + 4);
     const far = 155;
     const edges = [];
+    const project = (x, y, z) => {
+      const depth = z - camera;
+      const size = focal / depth;
+      return {
+        x: originX + size * (x - center - view * Math.min(depth, 13)),
+        y: horizon + size * (cameraHeight - y),
+        depth,
+      };
+    };
+
+    context.clearRect(0, 0, width, height);
+    scenery.drawGround(context, camera, near, halfRoad, project, width, height, horizon);
 
     for (let sample = 0; sample <= 100; sample++) {
       const depth = near * (far / near) ** (sample / 100);
@@ -91,7 +108,6 @@ if (context && CSS.supports('height', '100dvh')) {
       });
     }
 
-    context.clearRect(0, 0, width, height);
     context.beginPath();
     context.moveTo(edges[0].left, edges[0].y);
     for (const edge of edges) context.lineTo(edge.left, edge.y);
@@ -100,17 +116,8 @@ if (context && CSS.supports('height', '100dvh')) {
     context.fillStyle = roadColor;
     context.fill();
 
-    const project = (x, y, z) => {
-      const depth = z - camera;
-      const size = focal / depth;
-      return {
-        x: originX + size * (x - center - view * Math.min(depth, 13)),
-        y: horizon + size * (cameraHeight - y),
-        depth,
-      };
-    };
     drawRoadMarks(camera, near, halfRoad, project);
-    drawLandmarks(camera, focal, near, project);
+    drawObjects(camera, focal, near, project);
   }
 
   function drawRoadMarks(camera, near, halfRoad, project) {
@@ -135,26 +142,29 @@ if (context && CSS.supports('height', '100dvh')) {
     }
   }
 
-  function drawLandmarks(camera, focal, near, project) {
+  function drawObjects(camera, focal, near, project) {
     const first = Math.max(0, Math.ceil((camera + near - viewingDistance) / legLength) - 1);
     const last = Math.min(landmarks.length - 1, Math.floor((camera + 43 - viewingDistance) / legLength) - 1);
-
+    const visible = scenery.places.filter(place => place.z > camera + near && place.z < camera + 62);
     for (let index = last; index >= first; index--) {
-      const z = (index + 1) * legLength + viewingDistance;
-      const x = centerOfRoad(z);
+      const z = landmarkDistance(index);
+      visible.push({ mesh: landmarks[index], z, x: centerOfRoad(z), scale: 1,
+        yaw: 0.32 + Math.sin(index * 1.8) * 0.23, roadside: false });
+    }
+    visible.sort((a, b) => b.z - a.z);
+    for (const { mesh, x, z, yaw, scale, roadside } of visible) {
       const base = project(x, 0, z);
-      const size = focal / base.depth;
+      const size = scale * focal / base.depth;
       if (base.x + size < 0 || base.x - size > width) continue;
-      const yaw = 0.32 + Math.sin(index * 1.8) * 0.23;
       const sine = Math.sin(yaw);
       const cosine = Math.cos(yaw);
       const projectedFaces = [];
 
-      for (const face of landmarks[index]) {
+      for (const face of mesh) {
         const points = face.points.map(([offsetX, y, offsetZ]) => project(
-          x + offsetX * cosine - offsetZ * sine,
-          y,
-          z + offsetX * sine + offsetZ * cosine,
+          x + scale * (offsetX * cosine - offsetZ * sine),
+          scale * y,
+          z + scale * (offsetX * sine + offsetZ * cosine),
         ));
         if (points.some(point => point.depth < near * 0.55)) continue;
         const [a, b, c] = points;
@@ -165,6 +175,9 @@ if (context && CSS.supports('height', '100dvh')) {
 
       projectedFaces.sort((a, b) => b.depth - a.depth);
       context.globalAlpha = clamp((base.depth - near * 0.8) / near, 0.25, 1);
+      if (roadside) {
+        context.globalAlpha *= 0.88 * clamp((62 - base.depth) / 37, 0, 1);
+      }
       context.beginPath();
       context.ellipse(base.x, base.y, size * 0.67, size * 0.13, 0, 0, Math.PI * 2);
       context.fillStyle = '#2f273c32';
@@ -241,7 +254,7 @@ if (context && CSS.supports('height', '100dvh')) {
     const previousDistance = scrollDistance;
     width = stage.clientWidth;
     height = stage.clientHeight;
-    horizon = height * (width < 704 ? 0.19 : 0.15);
+    horizon = height * (width < 704 ? 0.23 : 0.21);
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     road.width = Math.round(width * pixelRatio);
     road.height = Math.round(height * pixelRatio);
