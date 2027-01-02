@@ -1,8 +1,7 @@
 const road = document.querySelector('.road');
 const context = road.getContext('2d');
-const details = document.querySelector('.chapter-dialog');
 
-if (context && typeof details?.showModal === 'function' && CSS.supports('height', '100dvh')) {
+if (context && CSS.supports('height', '100dvh')) {
   const walk = document.querySelector('.walk');
   const stage = document.querySelector('.walk-stage');
   const chapters = Array.from(document.querySelectorAll('.walk-panel.chapter'));
@@ -12,27 +11,16 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
   const rail = document.querySelector('.walk-rail');
   const stopList = document.querySelector('.walk-stops');
   const status = document.querySelector('.walk-status');
-  const detailsBody = details.querySelector('.chapter-dialog-body');
-  const previews = chapters.map(chapter => {
+  const chapterBodies = chapters.map(chapter => {
+    const heading = chapter.querySelector('h2');
     const body = document.createElement('div');
-    const button = document.createElement('button');
-    body.className = 'chapter-preview';
-    body.append(...chapter.childNodes);
-    button.className = 'chapter-open';
-    button.type = 'button';
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.textContent = details.dataset.openLabel;
-    button.hidden = true;
-    button.addEventListener('click', () => {
-      const content = body.cloneNode(true);
-      content.querySelector('h2').id = 'chapter-dialog-title';
-      detailsBody.replaceChildren(...content.childNodes);
-      details.showModal();
-      detailsBody.scrollTop = 0;
-    });
-    body.querySelector('img')?.addEventListener('load', fitChapter);
-    chapter.append(body, button);
-    return { chapter, body, button };
+    body.className = 'chapter-body';
+    body.setAttribute('role', 'region');
+    body.setAttribute('aria-labelledby', heading.id);
+    while (heading.nextSibling) body.append(heading.nextSibling);
+    body.addEventListener('load', fitChapter, { capture: true });
+    chapter.append(body);
+    return body;
   });
   const yearSuffix = document.documentElement.lang === 'ja' ? '年' : '';
   const dates = chapters.map(panel => panel.dataset.date || `${panel.dataset.year}${yearSuffix}`);
@@ -202,14 +190,11 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
   }
 
   function fitChapter() {
-    const preview = previews[activeStop - 1];
-    if (!preview) return;
-    const { chapter, body, button } = preview;
-    chapter.classList.remove('chapter-condensed');
-    button.hidden = true;
-    const needsDetails = body.scrollHeight > body.clientHeight + 1;
-    chapter.classList.toggle('chapter-condensed', needsDetails);
-    button.hidden = !needsDetails;
+    const body = chapterBodies[activeStop - 1];
+    if (!body) return;
+    const overflows = body.scrollHeight > body.clientHeight + 1;
+    body.classList.toggle('is-scrollable', overflows);
+    body.tabIndex = overflows ? 0 : -1;
   }
 
   function setActive(index) {
@@ -303,6 +288,7 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
 
   function followMacWheel(event) {
     if (!event.cancelable || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.target.closest('.chapter-body.is-scrollable')) return;
     const unit = [1, 16, stage.clientHeight][event.deltaMode] ?? 1;
     if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     // With macOS natural scrolling, a downward drag arrives as a negative wheel delta.
@@ -312,6 +298,7 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
 
   function startTouch(event) {
     if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    if (event.target.closest('.chapter-body.is-scrollable')) return;
     touch = { id: event.pointerId, x: event.clientX, y: event.clientY, walking: false };
   }
 
@@ -339,7 +326,6 @@ if (context && typeof details?.showModal === 'function' && CSS.supports('height'
   if (window.location.hash) requestAnimationFrame(followHash);
 
   stops.forEach(stop => stop.addEventListener('click', followLink));
-  details.addEventListener('close', () => detailsBody.replaceChildren());
   document.querySelector('.start-link').addEventListener('click', followLink);
   if (mac) stage.addEventListener('wheel', followMacWheel, { passive: false });
   stage.addEventListener('pointerdown', startTouch);

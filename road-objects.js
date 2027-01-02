@@ -266,12 +266,67 @@ const roadObjects = (() => {
     block(finishLine, x, y, -0.04, 0.16, 0.066, 0.023, [141, 107, 173]);
   }
 
+  const cradle = [];
+  const pink = [214, 148, 163];
+  for (const z of [-0.26, 0.26]) {
+    block(cradle, 0, 0, z, 1.03, 0.1, 0.1, gold);
+    block(cradle, 0, 0.1, z, 0.63, 0.18, 0.12, gold);
+  }
+  rings(cradle, [[0.24, 0, 0, 0.46, 0.29], [0.48, 0, 0, 0.69, 0.39]], 8, cream);
+  rings(cradle, [[0.45, 0, 0, 0.65, 0.37], [0.51, 0, 0, 0.69, 0.39]], 8, gold);
+  rings(cradle, [[0.5, -0.14, 0, 0.39, 0.28], [0.62, -0.16, 0, 0.32, 0.22]], 8, pink);
+  rings(cradle, [[0.5, 0.3, 0, 0.16, 0.16], [0.67, 0.31, 0, 0.18, 0.18], [0.74, 0.31, 0, 0.11, 0.12]], 8, [239, 193, 156]);
+
+  const oboe = [];
+  block(oboe, 0, 0, 0, 0.85, 0.1, 0.54, slate);
+  rings(oboe, [[0.1, -0.29, 0, 0.17, 0.17], [0.27, -0.23, 0, 0.095, 0.09],
+    [0.48, -0.15, 0, 0.083, 0.078], [1.35, 0.19, 0, 0.06, 0.055]], 8, navy);
+  rings(oboe, [[1.32, 0.18, 0, 0.035, 0.035], [1.55, 0.27, 0, 0.037, 0.022]], 6, cream);
+  for (const y of [0.38, 0.54, 0.7, 0.86, 1.02, 1.18]) {
+    const x = -0.29 + (y - 0.1) * 0.384;
+    block(oboe, x, y, -0.081, 0.105, 0.046, 0.039, pale);
+  }
+
+  const dormitory = [];
+  const brick = [170, 102, 71];
+  block(dormitory, 0, 0, 0, 1.52, 0.12, 0.85, slate);
+  block(dormitory, -0.12, 0.12, 0.04, 1.21, 0.86, 0.61, brick);
+  block(dormitory, -0.19, 0.98, 0.12, 0.76, 0.22, 0.47, brick);
+  block(dormitory, 0.58, 0.12, 0.08, 0.23, 0.96, 0.61, cream);
+  for (const y of [0.35, 0.67]) {
+    block(dormitory, -0.09, y, -0.29, 1.16, 0.055, 0.11, pale);
+    for (const x of [-0.46, -0.12, 0.22]) block(dormitory, x, y + 0.065, -0.274, 0.19, 0.14, 0.045, slate);
+  }
+
+  const wedding = [];
+  const skin = [235, 192, 154];
+  const silk = [247, 238, 220];
+  const red = [181, 69, 78];
+  rings(wedding, [[0, -0.38, 0, 0.32, 0.2], [0.73, -0.38, 0, 0.21, 0.15]], 8, slate);
+  for (const x of [-0.54, -0.38, -0.22]) {
+    triangle(wedding, [[x, 0.035, -0.183], [x + 0.033, 0.035, -0.183], [-0.38, 0.68, -0.154]], navy, true);
+  }
+  rings(wedding, [[0.55, -0.38, 0, 0.28, 0.19], [0.99, -0.38, 0, 0.31, 0.18], [1.12, -0.38, 0, 0.17, 0.13]], 8, navy);
+  triangle(wedding, [[-0.53, 1.085, -0.12], [-0.22, 1.085, -0.12], [-0.36, 0.74, -0.198]], silk, true);
+  rings(wedding, [[1.09, -0.38, 0, 0.096, 0.1], [1.3, -0.38, 0, 0.155, 0.14], [1.46, -0.38, 0.02, 0.116, 0.112]], 8, skin);
+  rings(wedding, [[1.35, -0.38, 0.03, 0.155, 0.122], [1.46, -0.38, 0.023, 0.14, 0.12], [1.52, -0.38, 0.01, 0.086, 0.079]], 8, navy);
+
+  rings(wedding, [[0, 0.39, 0.02, 0.36, 0.25], [0.1, 0.39, 0.01, 0.36, 0.25]], 8, red);
+  rings(wedding, [[0.065, 0.39, 0.01, 0.35, 0.24], [0.72, 0.39, 0, 0.22, 0.16],
+    [0.96, 0.39, 0, 0.28, 0.17], [1.08, 0.38, 0, 0.17, 0.13]], 8, silk);
+  triangle(wedding, [[0.21, 1.04, -0.126], [0.53, 1.04, -0.126], [0.35, 0.71, -0.167]], red, true);
+  block(wedding, 0.43, 0.57, 0.16, 0.34, 0.23, 0.16, cream);
+  rings(wedding, [[1.07, 0.38, 0.035, 0.21, 0.152], [1.35, 0.38, 0.025, 0.235, 0.182],
+    [1.51, 0.38, 0.015, 0.17, 0.13], [1.56, 0.38, 0.01, 0.08, 0.067]], 8, silk);
+  rings(wedding, [[1.095, 0.38, -0.139, 0.081, 0.045], [1.24, 0.38, -0.14, 0.118, 0.055],
+    [1.37, 0.38, -0.144, 0.072, 0.032]], 8, skin);
+
   const marker = [];
   rings(marker, [[0, 0, 0, 0.29, 0.26], [0.23, 0, 0, 0.32, 0.3], [0.97, 0, 0, 0.22, 0.2]], 5, [142, 126, 181]);
   rings(marker, [[0.97, 0, 0, 0.22, 0.2], [1.22, 0, 0, 0.13, 0.13]], 5, pale);
 
   return new Map(Object.entries({
     watercolor, book, microphone, campus, paint, microscope, sushi, terminal, heritage, trophy,
-    magnifier, chat, statistics, finishLine, lectern, steel, chorus, fish, marker,
+    magnifier, chat, statistics, finishLine, lectern, steel, chorus, fish, cradle, oboe, dormitory, wedding, marker,
   }));
 })();
