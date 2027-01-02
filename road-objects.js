@@ -200,9 +200,78 @@ const roadObjects = (() => {
   triangle(fish, [[-0.28, 0.65, -0.28], [0.1, 0.44, -0.46], [0.18, 0.61, -0.2]], orange, true);
   triangle(fish, [[-0.62, 0.8, -0.17], [-0.53, 0.87, -0.216], [-0.485, 0.8, -0.235]], navy, true);
 
+  const watercolor = [];
+  block(watercolor, 0, 0, 0, 1.43, 0.12, 0.78, navy);
+  rings(watercolor, [[0.12, -0.14, 0.035, 0.49, 0.32], [0.22, -0.14, 0.035, 0.48, 0.31]], 8, cream);
+  for (const [x, z, color] of [[-0.44, 0.02, orange], [-0.31, -0.14, gold], [-0.1, -0.17, slate], [0.1, -0.06, [93, 155, 123]]]) {
+    rings(watercolor, [[0.214, x, z, 0.09, 0.074], [0.272, x, z, 0.073, 0.059]], 6, color);
+  }
+  rings(watercolor, [[0.12, 0.43, 0.14, 0.05, 0.05], [0.77, 0.27, 0.14, 0.045, 0.045]], 6, orange);
+  rings(watercolor, [[0.76, 0.27, 0.14, 0.06, 0.06], [0.94, 0.23, 0.14, 0.082, 0.073], [1.08, 0.2, 0.14, 0.025, 0.025]], 6, slate);
+
+  const microphone = [];
+  rings(microphone, [[0, 0, 0, 0.51, 0.34], [0.13, 0, 0, 0.48, 0.32]], 7, navy);
+  rings(microphone, [[0.13, -0.17, 0.07, 0.07, 0.072], [0.79, 0.1, 0, 0.076, 0.074], [0.99, 0.19, -0.03, 0.115, 0.12]], 7, slate);
+  rings(microphone, [[0.88, 0.145, -0.02, 0.115, 0.12], [1.04, 0.21, -0.05, 0.19, 0.18], [1.21, 0.27, -0.08, 0.15, 0.14], [1.32, 0.29, -0.09, 0.07, 0.065]], 7, pale);
+
+  const chorus = [-0.43, 0, 0.43].flatMap((position, index) => {
+    const scale = index === 1 ? 0.88 : 0.67;
+    const depth = index === 1 ? 0.15 : -0.15;
+    return microphone.map(face => ({
+      ...face,
+      points: face.points.map(([x, y, z]) => [x * scale + position, y * scale, z * scale + depth]),
+    }));
+  });
+
+  const campus = [];
+  block(campus, 0, 0, 0, 1.5, 0.12, 0.85, slate);
+  block(campus, 0, 0.12, 0.04, 1.34, 0.14, 0.62, pale);
+  block(campus, 0, 0.26, 0.08, 1.17, 0.53, 0.46, [170, 113, 104]);
+  block(campus, 0, 0.25, -0.16, 0.25, 0.36, 0.06, navy);
+  block(campus, 0, 0.78, 0.04, 0.49, 0.31, 0.39, [170, 113, 104]);
+  rings(campus, [[1.09, 0, 0.04, 0.39, 0.31], [1.29, 0, 0.04, 0.055, 0.053]], 4, slate, Math.PI / 4);
+  for (const x of [-0.4, 0.4]) block(campus, x, 0.47, -0.17, 0.15, 0.18, 0.055, cream);
+
+  const terminal = [];
+  rings(terminal, [[0, 0, 0, 0.59, 0.37], [0.14, 0, 0, 0.56, 0.36]], 7, slate);
+  block(terminal, 0, 0.14, 0.09, 1.35, 0.14, 0.74, navy);
+  block(terminal, 0, 0.28, 0.28, 1.22, 0.79, 0.14, navy);
+  block(terminal, 0, 0.38, 0.2, 1.06, 0.58, 0.06, [66, 126, 178]);
+  for (const [y, w] of [[0.79, 0.63], [0.65, 0.32], [0.51, 0.5]]) {
+    block(terminal, -0.37 + w / 2, y, 0.159, w, 0.032, 0.023, pale);
+  }
+
+  const heritage = [];
+  block(heritage, 0, 0, 0, 1.4, 0.12, 0.85, slate);
+  block(heritage, 0, 0.12, 0.03, 1.26, 0.12, 0.72, cream);
+  for (const x of [-0.43, -0.145, 0.145, 0.43]) {
+    rings(heritage, [[0.24, x, -0.085, 0.081, 0.085], [0.81, x, -0.085, 0.078, 0.074]], 6, pale);
+  }
+  block(heritage, 0, 0.8, 0.02, 1.27, 0.13, 0.62, pale);
+  rings(heritage, [[0.93, 0, 0.02, 0.99, 0.45], [1.2, 0, 0.02, 0.06, 0.27]], 4, gold, Math.PI / 4);
+
+  const statistics = [];
+  block(statistics, 0, 0, 0, 1.38, 0.14, 0.76, navy);
+  for (const [x, height, color] of [[-0.42, 0.39, slate], [0, 0.73, [90, 142, 191]], [0.42, 1.14, gold]]) {
+    block(statistics, x, 0.14, 0.04, 0.31, height, 0.38, color);
+  }
+
+  const finishLine = [];
+  block(finishLine, 0, 0, 0, 1.48, 0.11, 0.74, slate);
+  for (const side of [-1, 1]) block(finishLine, side * 0.59, 0.11, 0.055, 0.125, 1.12, 0.19, navy);
+  block(finishLine, 0, 0.94, 0.045, 1.3, 0.29, 0.15, pale);
+  for (let column = 0; column < 7; column++) {
+    const x = (column - 3) * 0.16;
+    const y = column % 2 === 0 ? 1.025 : 0.963;
+    block(finishLine, x, y, -0.04, 0.16, 0.066, 0.023, [141, 107, 173]);
+  }
+
   const marker = [];
   rings(marker, [[0, 0, 0, 0.29, 0.26], [0.23, 0, 0, 0.32, 0.3], [0.97, 0, 0, 0.22, 0.2]], 5, [142, 126, 181]);
   rings(marker, [[0.97, 0, 0, 0.22, 0.2], [1.22, 0, 0, 0.13, 0.13]], 5, pale);
 
-  return new Map(Object.entries({ paint, microscope, sushi, trophy, magnifier, chat, lectern, steel, book, fish, marker }));
+  return new Map(Object.entries({
+    watercolor, book, microphone, campus, paint, microscope, sushi, terminal, heritage, trophy,
+    magnifier, chat, statistics, finishLine, lectern, steel, chorus, fish, marker,
+  }));
 })();
